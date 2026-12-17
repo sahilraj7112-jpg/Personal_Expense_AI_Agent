@@ -1,0 +1,12 @@
+﻿.env
+api_key.txt
+*.db
+expenses.csv
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+OneDrive/
+
+db_path
