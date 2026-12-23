@@ -16,7 +16,41 @@ st.set_page_config(
 
 #Database Connection 
 DB_PATH = Path(__file__).parent / "expenses.db"
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
 
+    cursor.execute("""
+     CREATE TABLE IF NOT EXISTS income (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            amount REAL NOT NULL,
+            date TEXT NOT NULL,
+            source TEXT NOT NULL
+        )
+    """)
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS expenses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    item TEXT NOT NULL,
+    category TEXT NOT NULL,
+    amount REAL NOT NULL,
+    date TEXT NOT NULL
+    )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS budget (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            month INTEGER NOT NULL,
+            year INTEGER NOT NULL,
+            amount REAL NOT NULL
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+init_db()
 def get_financial_summary():
 
     conn = None
